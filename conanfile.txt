@@ -1,0 +1,5 @@
+[requires]
+libvlc-runtime/3.0.24
+
+[generators]
+cmake

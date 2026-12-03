@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "vs2022-x64",
+      "displayName": "Visual Studio 2022 x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/x64"
+    },
+    {
+      "name": "vs2022-win32",
+      "displayName": "Visual Studio 2022 Win32",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "Win32",
+      "binaryDir": "${sourceDir}/build/win32"
+    }
+  ],
+  "buildPresets": [
+    { "name": "release-x64",   "configurePreset": "vs2022-x64",   "configuration": "Release" },
+    { "name": "debug-x64",     "configurePreset": "vs2022-x64",   "configuration": "Debug" },
+    { "name": "release-win32", "configurePreset": "vs2022-win32", "configuration": "Release" },
+    { "name": "debug-win32",   "configurePreset": "vs2022-win32", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "release-x64",   "configurePreset": "vs2022-x64",   "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "release-win32", "configurePreset": "vs2022-win32", "configuration": "Release", "output": { "outputOnFailure": true } }
+  ]
+}

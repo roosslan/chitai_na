@@ -42,3 +42,27 @@ git push origin v3.24.10.26
 ```
 
 CI проверит, что тег совпадает с версией в `src/version.h`, и опубликует релиз с cab-пакетом и установщиком на странице Releases.
+
+## conan 1
+
+Создние профиля для Visual Studio 2022
+
+```
+conan profile new default --detect --force
+conan profile update settings.compiler=Visual Studio default
+conan profile update settings.compiler.version=17 default
+conan profile update settings.arch=x86_64 default
+```
+
+Установка зависимостей (с их сборкой) и чтение рецепта
+
+```
+conan install . -if build -s build_type=Release --build=missing
+```
+
+## Сборка
+
+```
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build  build --config Release --parallel
+```
