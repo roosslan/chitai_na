@@ -10,14 +10,17 @@ CAboutDlg::CAboutDlg() : CDialogEx(CAboutDlg::IDD)
 
 BOOL CAboutDlg::OnInitDialog()
 {
-//	CDialog::OnInitDialog();
+	/* вызваем базовый метод первым */
+	CDialogEx::OnInitDialog();
+
 	CString version;
 	version.Format(L"Version %s\n", _T(FILE_VERSIONSTRING));
-
 	m_sta_version_.SetWindowText(version);
+
 	CString license;
 	license.LoadString(IDS_LICENSE);
 	m_edt_license_.SetWindowText(license);
+
 	return TRUE;
 }
 
